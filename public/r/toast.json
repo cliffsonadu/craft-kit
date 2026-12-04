@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "title": "Toast",
+  "description": "Stacked, swipeable toasts. Prefer inline confirmation where possible.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/toast.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Toast } from '@base-ui/react/toast';\n\nexport const useToast = Toast.useToastManager;\n\n/** Put once near the root. Prefer inline confirmation where the action happened; toasts are for things that happen elsewhere. */\nexport function Toaster({ children }: { children?: React.ReactNode }) {\n  return (\n    <Toast.Provider>\n      {children}\n      <Toast.Portal>\n        <Toast.Viewport className=\"ck-toast-viewport\">\n          <ToastList />\n        </Toast.Viewport>\n      </Toast.Portal>\n    </Toast.Provider>\n  );\n}\n\nfunction ToastList() {\n  const { toasts } = Toast.useToastManager();\n  return toasts.map((toast) => (\n    <Toast.Root key={toast.id} toast={toast} className=\"ck-toast\">\n      <Toast.Content className=\"ck-toast-content\">\n        <div className=\"ck-toast-text\">\n          <Toast.Title className=\"ck-title\" />\n          <Toast.Description className=\"ck-description\" />\n        </div>\n        <Toast.Close className=\"ck-button\" data-variant=\"ghost\" aria-label=\"Dismiss\">\n          ×\n        </Toast.Close>\n      </Toast.Content>\n    </Toast.Root>\n  ));\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

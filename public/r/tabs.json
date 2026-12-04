@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Tabs with a sliding indicator.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/tabs.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Tabs as BaseTabs } from '@base-ui/react/tabs';\n\nexport function Tabs({ className, ...props }: React.ComponentProps<typeof BaseTabs.Root>) {\n  return <BaseTabs.Root {...props} className={['ck-tabs', className].filter(Boolean).join(' ')} />;\n}\n\nexport function TabList({ children, ...props }: React.ComponentProps<typeof BaseTabs.List>) {\n  return (\n    <BaseTabs.List {...props} className=\"ck-tab-list\">\n      {children}\n      <BaseTabs.Indicator className=\"ck-tab-indicator\" />\n    </BaseTabs.List>\n  );\n}\n\nexport function Tab(props: React.ComponentProps<typeof BaseTabs.Tab>) {\n  return <BaseTabs.Tab {...props} className=\"ck-tab\" />;\n}\n\nexport function TabPanel(props: React.ComponentProps<typeof BaseTabs.Panel>) {\n  return <BaseTabs.Panel {...props} className=\"ck-tab-panel\" />;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

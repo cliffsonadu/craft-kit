@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Button with primary, secondary, ghost and danger variants and a loading state that keeps its label.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/button.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Button as BaseButton } from '@base-ui/react/button';\n\ntype Variant = 'primary' | 'secondary' | 'ghost' | 'danger';\n\nexport interface ButtonProps extends React.ComponentProps<typeof BaseButton> {\n  variant?: Variant;\n  /** Shows progress but keeps the label, per interface guidelines. */\n  loading?: boolean;\n}\n\nexport function Button({ variant = 'primary', loading = false, className, children, disabled, ...props }: ButtonProps) {\n  return (\n    <BaseButton\n      {...props}\n      disabled={disabled || loading}\n      focusableWhenDisabled={loading}\n      aria-busy={loading || undefined}\n      data-variant={variant}\n      className={['ck-button', className].filter(Boolean).join(' ')}\n    >\n      {children}\n      {loading ? <span aria-hidden=\"true\">…</span> : null}\n    </BaseButton>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

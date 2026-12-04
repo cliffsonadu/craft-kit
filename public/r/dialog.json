@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "Centred dialog. Prefer inline UI or a popover for small tasks.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/dialog.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Dialog as BaseDialog } from '@base-ui/react/dialog';\n\nexport const Dialog = BaseDialog.Root;\nexport const DialogTrigger = BaseDialog.Trigger;\nexport const DialogClose = BaseDialog.Close;\n\nexport interface DialogContentProps extends Omit<React.ComponentProps<typeof BaseDialog.Popup>, 'title'> {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n}\n\n/** Centred dialog. Prefer inline UI or a popover when the task is small. */\nexport function DialogContent({ title, description, className, children, ...props }: DialogContentProps) {\n  return (\n    <BaseDialog.Portal>\n      <BaseDialog.Backdrop className=\"ck-backdrop\" />\n      <BaseDialog.Popup {...props} className={['ck-dialog', className].filter(Boolean).join(' ')}>\n        <BaseDialog.Title className=\"ck-title\">{title}</BaseDialog.Title>\n        {description ? <BaseDialog.Description className=\"ck-description\">{description}</BaseDialog.Description> : null}\n        {children}\n      </BaseDialog.Popup>\n    </BaseDialog.Portal>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

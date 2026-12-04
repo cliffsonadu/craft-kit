@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "Popover for small edits and details next to the trigger.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/popover.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Popover as BasePopover } from '@base-ui/react/popover';\n\nexport const Popover = BasePopover.Root;\nexport const PopoverTrigger = BasePopover.Trigger;\nexport const PopoverClose = BasePopover.Close;\n\nexport interface PopoverContentProps extends Omit<React.ComponentProps<typeof BasePopover.Popup>, 'title'> {\n  title?: React.ReactNode;\n  description?: React.ReactNode;\n  sideOffset?: number;\n}\n\n/** Lighter than a dialog: use for small edits and details next to their trigger. */\nexport function PopoverContent({ title, description, sideOffset = 8, className, children, ...props }: PopoverContentProps) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner sideOffset={sideOffset}>\n        <BasePopover.Popup {...props} className={['ck-popup ck-popover', className].filter(Boolean).join(' ')}>\n          {title ? <BasePopover.Title className=\"ck-title\">{title}</BasePopover.Title> : null}\n          {description ? <BasePopover.Description className=\"ck-description\">{description}</BasePopover.Description> : null}\n          {children}\n        </BasePopover.Popup>\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

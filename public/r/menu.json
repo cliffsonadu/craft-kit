@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "title": "Menu",
+  "description": "Dropdown menu with keyboard navigation, scaling from its trigger.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/menu.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Menu as BaseMenu } from '@base-ui/react/menu';\n\nexport const Menu = BaseMenu.Root;\nexport const MenuTrigger = BaseMenu.Trigger;\n\nexport interface MenuContentProps extends React.ComponentProps<typeof BaseMenu.Popup> {\n  sideOffset?: number;\n  align?: 'start' | 'center' | 'end';\n}\n\nexport function MenuContent({ sideOffset = 6, align = 'start', className, ...props }: MenuContentProps) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner sideOffset={sideOffset} align={align}>\n        <BaseMenu.Popup {...props} className={['ck-popup ck-menu', className].filter(Boolean).join(' ')} />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  );\n}\n\nexport function MenuItem({ className, ...props }: React.ComponentProps<typeof BaseMenu.Item>) {\n  return <BaseMenu.Item {...props} className={['ck-menu-item', className].filter(Boolean).join(' ')} />;\n}\n\nexport function MenuSeparator(props: React.ComponentProps<typeof BaseMenu.Separator>) {\n  return <BaseMenu.Separator {...props} className=\"ck-menu-separator\" />;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

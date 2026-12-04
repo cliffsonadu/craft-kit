@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "Switch where label and control share one hit target.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/switch.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Switch as BaseSwitch } from '@base-ui/react/switch';\n\nexport interface SwitchProps extends React.ComponentProps<typeof BaseSwitch.Root> {\n  label: string;\n}\n\n/** Label and control share one hit target. */\nexport function Switch({ label, className, ...props }: SwitchProps) {\n  return (\n    <label className=\"ck-switch-label\">\n      <BaseSwitch.Root {...props} className={['ck-switch', className].filter(Boolean).join(' ')}>\n        <BaseSwitch.Thumb className=\"ck-switch-thumb\" />\n      </BaseSwitch.Root>\n      {label}\n    </label>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,40 @@
+/*
+  Project tokens for craft-kit. Copy into the project and set every value from
+  THIS project's brief. Do not paste values from a previous project.
+  Leave a variable out to fall back to the neutral default.
+*/
+:root {
+  /* colour roles */
+  --ck-surface: ;          /* page background */
+  --ck-surface-raised: ;   /* dialogs, menus, drawers */
+  --ck-surface-sunken: ;   /* hovered rows, skeletons, input wells */
+  --ck-text: ;
+  --ck-text-muted: ;
+  --ck-border: ;
+  --ck-accent: ;           /* one primary action per view */
+  --ck-accent-text: ;
+  --ck-danger: ;
+  --ck-focus: ;
+  --ck-overlay: ;          /* backdrop, e.g. rgb(0 0 0 / 0.32) */
+
+  /* type */
+  --ck-font-ui: ;
+  --ck-text-sm: ;
+  --ck-text-md: ;
+  --ck-weight-strong: ;
+
+  /* shape, space, depth */
+  --ck-radius: ;
+  --ck-radius-lg: ;        /* keep nested radii concentric */
+  --ck-control-h: ;        /* at least 44px on touch devices */
+  --ck-shadow: ;           /* two layers if depth is part of the brief, or none */
+
+  /* motion: tune the character, keep UI under 300ms */
+  --ck-ease-out: ;
+  --ck-ease-in-out: ;
+  --ck-ease-drawer: ;
+  --ck-dur-press: ;
+  --ck-dur-fast: ;
+  --ck-dur-base: ;
+  --ck-dur-drawer: ;
+}

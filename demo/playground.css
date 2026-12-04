@@ -1,0 +1,9 @@
+/* Playground layout only. Not part of the kit. */
+body { margin: 0; background: var(--ck-surface); color: var(--ck-text); font-family: var(--ck-font-ui); }
+.pg { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 32px; }
+.pg-head h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.pg-head p, .pg-p { margin: 0; color: var(--ck-text-muted); font-size: var(--ck-text-sm); line-height: 1.5; max-width: 60ch; }
+.pg-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; align-items: start; }
+.pg-form { display: flex; flex-direction: column; gap: 16px; }
+.pg-skeleton { display: flex; flex-direction: column; gap: 10px; }

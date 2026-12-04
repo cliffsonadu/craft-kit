@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Swipe to dismiss drawer: side panel or bottom sheet.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/drawer.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Drawer as BaseDrawer } from '@base-ui/react/drawer';\n\ntype Side = 'right' | 'bottom';\n\nexport interface DrawerProps extends Omit<React.ComponentProps<typeof BaseDrawer.Root>, 'swipeDirection'> {\n  side?: Side;\n}\n\nconst SideContext = React.createContext<Side>('right');\n\n/** Swipe to dismiss drawer. Bottom sheets on mobile, side panels on desktop. */\nexport function Drawer({ side = 'right', ...props }: DrawerProps) {\n  return (\n    <SideContext.Provider value={side}>\n      <BaseDrawer.Root swipeDirection={side === 'right' ? 'right' : 'down'} {...props} />\n    </SideContext.Provider>\n  );\n}\n\nexport const DrawerTrigger = BaseDrawer.Trigger;\nexport const DrawerClose = BaseDrawer.Close;\n\nexport interface DrawerContentProps extends Omit<React.ComponentProps<typeof BaseDrawer.Popup>, 'title'> {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n}\n\nexport function DrawerContent({ title, description, className, children, ...props }: DrawerContentProps) {\n  const side = React.useContext(SideContext);\n  return (\n    <BaseDrawer.Portal>\n      <BaseDrawer.Backdrop className=\"ck-backdrop\" />\n      <BaseDrawer.Viewport className=\"ck-drawer-viewport\" data-side={side}>\n        <BaseDrawer.Popup {...props} data-side={side} className={['ck-drawer', className].filter(Boolean).join(' ')}>\n          {side === 'bottom' ? <div className=\"ck-drawer-handle\" aria-hidden=\"true\" /> : null}\n          <BaseDrawer.Content>\n            <BaseDrawer.Title className=\"ck-title\">{title}</BaseDrawer.Title>\n            {description ? <BaseDrawer.Description className=\"ck-description\">{description}</BaseDrawer.Description> : null}\n            {children}\n          </BaseDrawer.Content>\n        </BaseDrawer.Popup>\n      </BaseDrawer.Viewport>\n    </BaseDrawer.Portal>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

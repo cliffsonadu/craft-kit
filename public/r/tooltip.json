@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Tooltip with grouped delay. A last resort after visible labels.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/tooltip.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';\n\n/** Wrap groups so the first tooltip waits and neighbours open instantly. */\nexport const TooltipProvider = BaseTooltip.Provider;\n\nexport interface TooltipProps {\n  label: string;\n  children: React.ReactElement;\n  sideOffset?: number;\n}\n\n/** Prefer visible labels and inline help. Tooltips are a last resort. */\nexport function Tooltip({ label, children, sideOffset = 8 }: TooltipProps) {\n  return (\n    <BaseTooltip.Root>\n      <BaseTooltip.Trigger render={children} />\n      <BaseTooltip.Portal>\n        <BaseTooltip.Positioner sideOffset={sideOffset}>\n          <BaseTooltip.Popup className=\"ck-popup ck-tooltip\">{label}</BaseTooltip.Popup>\n        </BaseTooltip.Positioner>\n      </BaseTooltip.Portal>\n    </BaseTooltip.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

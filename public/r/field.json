@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "Label, input, description and errors wired together.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/field.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Field as BaseField } from '@base-ui/react/field';\n\nexport interface FieldProps extends React.ComponentProps<typeof BaseField.Control> {\n  label: string;\n  description?: React.ReactNode;\n  /** Message shown when the browser reports the value as missing. */\n  requiredMessage?: string;\n}\n\n/** Label, control, description and error wired together. Errors sit next to the field. */\nexport function Field({ label, description, requiredMessage, className, ...props }: FieldProps) {\n  return (\n    <BaseField.Root className=\"ck-field\">\n      <BaseField.Label className=\"ck-label\">{label}</BaseField.Label>\n      <BaseField.Control {...props} className={['ck-input', className].filter(Boolean).join(' ')} />\n      {description ? <BaseField.Description className=\"ck-field-description\">{description}</BaseField.Description> : null}\n      {requiredMessage ? (\n        <BaseField.Error className=\"ck-field-error\" match=\"valueMissing\">\n          {requiredMessage}\n        </BaseField.Error>\n      ) : null}\n      <BaseField.Error className=\"ck-field-error\" match=\"typeMismatch\" />\n    </BaseField.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

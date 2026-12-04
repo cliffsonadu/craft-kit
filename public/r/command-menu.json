@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-menu",
+  "title": "Command Menu",
+  "description": "Cmd or Ctrl + K command menu, opening without animation.",
+  "dependencies": [
+    "@base-ui/react",
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry/craft-kit/command-menu.tsx",
+      "content": "'use client';\nimport * as React from 'react';\nimport { Command } from 'cmdk';\nimport { Dialog } from '@base-ui/react/dialog';\n\nexport interface CommandAction {\n  id: string;\n  label: string;\n  group?: string;\n  keywords?: string[];\n  onSelect: () => void;\n}\n\nexport interface CommandMenuProps {\n  actions: CommandAction[];\n  placeholder?: string;\n  /** Key used with Cmd or Ctrl to open. Default \"k\". */\n  shortcut?: string;\n}\n\n/**\n * Cmd or Ctrl + K command menu. It opens without animation: it is used many\n * times a day, so motion would only slow it down (frequency rule).\n */\nexport function CommandMenu({ actions, placeholder = 'Type a command or search…', shortcut = 'k' }: CommandMenuProps) {\n  const [open, setOpen] = React.useState(false);\n\n  React.useEffect(() => {\n    function onKey(event: KeyboardEvent) {\n      if (event.key.toLowerCase() === shortcut && (event.metaKey || event.ctrlKey)) {\n        event.preventDefault();\n        setOpen((value) => !value);\n      }\n    }\n    window.addEventListener('keydown', onKey);\n    return () => window.removeEventListener('keydown', onKey);\n  }, [shortcut]);\n\n  const groups = React.useMemo(() => {\n    const map = new Map<string, CommandAction[]>();\n    for (const action of actions) {\n      const key = action.group ?? '';\n      map.set(key, [...(map.get(key) ?? []), action]);\n    }\n    return [...map.entries()];\n  }, [actions]);\n\n  return (\n    <Dialog.Root open={open} onOpenChange={setOpen}>\n      <Dialog.Portal>\n        <Dialog.Backdrop className=\"ck-backdrop\" />\n        <Dialog.Popup className=\"ck-dialog ck-command-dialog\" aria-label=\"Command menu\">\n          <Command className=\"ck-command\" label=\"Command menu\">\n            <Command.Input placeholder={placeholder} autoFocus />\n            <Command.List>\n              <Command.Empty>No results</Command.Empty>\n              {groups.map(([group, items]) => (\n                <Command.Group key={group || 'default'} heading={group || undefined}>\n                  {items.map((action) => (\n                    <Command.Item\n                      key={action.id}\n                      value={action.label}\n                      keywords={action.keywords}\n                      onSelect={() => {\n                        setOpen(false);\n                        action.onSelect();\n                      }}\n                    >\n                      {action.label}\n                    </Command.Item>\n                  ))}\n                </Command.Group>\n              ))}\n            </Command.List>\n          </Command>\n        </Dialog.Popup>\n      </Dialog.Portal>\n    </Dialog.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

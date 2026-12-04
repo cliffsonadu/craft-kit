@@ -1,0 +1,242 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "craft-kit",
+  "homepage": "https://github.com/cliffsonadu/craft-kit",
+  "items": [
+    {
+      "name": "craft-kit-styles",
+      "type": "registry:style",
+      "title": "craft-kit styles",
+      "description": "Token driven styles for every craft-kit component. Set the --ck-* variables in your project; nothing here is a brand look.",
+      "files": [
+        {
+          "path": "registry/craft-kit/craft-kit.css",
+          "type": "registry:file",
+          "target": "styles/craft-kit.css"
+        },
+        {
+          "path": "registry/craft-kit/tokens.template.css",
+          "type": "registry:file",
+          "target": "styles/craft-kit-tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button with primary, secondary, ghost and danger variants and a loading state that keeps its label.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Centred dialog. Prefer inline UI or a popover for small tasks.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Swipe to dismiss drawer: side panel or bottom sheet.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Dropdown menu with keyboard navigation, scaling from its trigger.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Popover for small edits and details next to the trigger.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip with grouped delay. A last resort after visible labels.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with a sliding indicator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, input, description and errors wired together.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch where label and control share one hit target.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Skeleton sized to the final content to prevent layout shift.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Stacked, swipeable toasts. Prefer inline confirmation where possible.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command Menu",
+      "description": "Cmd or Ctrl + K command menu, opening without animation.",
+      "dependencies": [
+        "@base-ui/react",
+        "cmdk"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/cliffsonadu/craft-kit/main/public/r/craft-kit-styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/craft-kit/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
