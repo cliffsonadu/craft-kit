@@ -48,7 +48,7 @@ npm run registry:build # rebuilds public/r from registry.json
 
 ## Figma
 
-Matching components live on the "Craft Kit" page of the Figma workspace file, named after their source files here. Figma Code Connect needs an Organization or Enterprise plan, so the link between Figma and code is by name for now.
+Matching components live in the "Craft Kit" section of the Components page in the Figma file "Cliffson Design System and Content Workspace" (https://www.figma.com/design/gIdpZT794wUKO8ZFEC5nK8). Each component's description names its source file here, and a "Craft Kit" variable collection mirrors the --ck-* tokens. Figma Code Connect needs an Organization or Enterprise plan, so the link between Figma and code is by name for now.
 
 ## Rules the kit follows
 
